@@ -1,6 +1,7 @@
 // 455003698 9/2/2025
 
 
+
 import 'package:flutter/material.dart';
 
 void main() => runApp(const MyApp());
@@ -26,6 +27,7 @@ class MyApp extends StatelessWidget {
                             email: "myaccount@gmail.com",
                         ),
                         SizedBox(height: 20),
+                        FollowerCounter(),
                     ],
                 ), 
             ), 
@@ -79,4 +81,45 @@ class ProfileSection extends StatelessWidget {
     }
 }
 
+// FollowerCounter widget that manages a follower count
+class FollowerCounter extends StatefulWidget {
+    const FollowerCounter({super.key});
 
+    @override  
+    State<FollowerCounter> createState() {
+        return _FollowerCounterState();
+    }
+}
+
+// State class for FollowerCounter
+class _FollowerCounterState extends State<FollowerCounter> {
+    int _followerCount = 0;
+
+    void _increment() {
+        setState(() {
+            _followerCount++;
+        });
+    }
+
+    @override
+    Widget build(BuildContext context) {
+        const String appTitle = 'Module 2: Quiz';
+        return Column(
+            children: [
+                Text(
+                    'Followers: $_followerCount',
+                    style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.indigo,
+                    ),
+                ),
+                const SizedBox(height: 20),
+                ElevatedButton(
+                    onPressed: _increment,
+                    child: const Text('follow'),
+                ),
+            ],
+        );
+    }
+}
