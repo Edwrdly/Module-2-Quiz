@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
                     ],
                 ), 
             ), 
-        ),
+        );
     } 
 }
 
@@ -78,4 +78,5 @@ class ProfileSection extends StatelessWidget {
         );
     }
 }
+
 
