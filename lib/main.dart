@@ -17,18 +17,65 @@ class MyApp extends StatelessWidget {
             title: appTitle,
             home: Scaffold(
                 appBar: AppBar(title: const Text(appTitle)),
-                body: const Column(
-
+                body: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                        ProfileSection(
+                            name: "Eduardo Aguilar",
+                            title: "Junior Developer",
+                            email: "myaccount@gmail.com",
+                        ),
+                        SizedBox(height: 20),
+                    ],
                 ), 
-            ),
-        );
+            ), 
+        ),
     } 
 }
 
 // Profile widget that displays static profile information
 class ProfileSection extends StatelessWidget {
-    const ProfileSection({super.key});
+    final String name;
+    final String title;
+    final String email;
+
+    const ProfileSection({super.key, required this.name, required this.title, required this.email,});
 
     @override
-    Widget build
+    Widget build(BuildContext context) {
+        return Column(
+            children: [
+                const CircleAvatar(
+                    radius: 40,
+                    backgroundImage: NetworkImage('EA'),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                    name,
+                    style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.indigo,
+                    ),
+                ),
+                Text(
+                    title,
+                    style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.grey,
+                    ),
+                ),
+                Text(
+                    email,
+                    style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.teal,
+                    ),
+                ),
+            ],
+        );
+    }
 }
+
